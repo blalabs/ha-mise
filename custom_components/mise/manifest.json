@@ -1,0 +1,18 @@
+{
+  "domain": "mise",
+  "name": "Mise",
+  "codeowners": [
+    "@casdr"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/blalabs/ha-mise",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/blalabs/ha-mise/issues",
+  "loggers": [
+    "custom_components.mise"
+  ],
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.4.0"
+}

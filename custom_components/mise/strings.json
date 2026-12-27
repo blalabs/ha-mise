@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Mise",
+        "description": "Create an API token in the Mise app under **Settings → Account → API Tokens** and paste it here. Leave _Read only_ off, or Home Assistant can't add or complete tasks.",
+        "data": {
+          "access_token": "API token"
+        }
+      },
+      "reconfigure": {
+        "title": "Replace the token",
+        "description": "Create an API token in the Mise app under **Settings → Account → API Tokens** and paste it here. Leave _Read only_ off, or Home Assistant can't add or complete tasks.",
+        "data": {
+          "access_token": "API token"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Mise needs a new token",
+        "description": "Mise no longer accepts the stored token. Create an API token in the Mise app under **Settings → Account → API Tokens** and paste it here. Leave _Read only_ off, or Home Assistant can't add or complete tasks.",
+        "data": {
+          "access_token": "API token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach Mise.",
+      "invalid_auth": "Mise does not accept this token. Create a new one in the app."
+    },
+    "abort": {
+      "already_configured": "Mise is already set up.",
+      "reconfigure_successful": "The new token is saved.",
+      "reauth_successful": "The new token is saved."
+    }
+  },
+  "entity": {
+    "todo": {
+      "inbox": {
+        "name": "Inbox"
+      },
+      "today": {
+        "name": "Today"
+      }
+    },
+    "sensor": {
+      "today": {
+        "name": "Today",
+        "unit_of_measurement": "tasks",
+        "state_attributes": {
+          "tasks": {
+            "name": "Tasks"
+          }
+        }
+      },
+      "overdue": {
+        "name": "Overdue",
+        "unit_of_measurement": "tasks",
+        "state_attributes": {
+          "tasks": {
+            "name": "Tasks"
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "add_task": {
+      "name": "Add task",
+      "description": "Adds a task to Mise from natural language, such as \"Call Jan tomorrow #private ~15m\".",
+      "fields": {
+        "text": {
+          "name": "Text",
+          "description": "The task in natural language. Dates, tags (#), lists (/), people (@), deadlines (!) and estimates (~) are recognised."
+        },
+        "list_id": {
+          "name": "List ID",
+          "description": "ID of the list to add the task to. Leave empty for the Inbox or a list named in the text."
+        }
+      }
+    },
+    "complete_task": {
+      "name": "Complete task",
+      "description": "Marks a Mise task as done.",
+      "fields": {
+        "task_id": {
+          "name": "Task ID",
+          "description": "ID of the task to complete."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Cannot reach Mise."
+    },
+    "unauthorized": {
+      "message": "Mise no longer accepts the token."
+    },
+    "task_not_found": {
+      "message": "The task does not exist or is not shared with you."
+    },
+    "invalid_request": {
+      "message": "Mise rejected the request as invalid."
+    },
+    "today_read_only": {
+      "message": "Items in the Today list can only be completed or reopened. Edit the task in its own list."
+    },
+    "not_loaded": {
+      "message": "Mise is not set up or not loaded."
+    },
+    "forbidden": {
+      "message": "Mise does not allow this. The API token may be read-only."
+    }
+  }
+}

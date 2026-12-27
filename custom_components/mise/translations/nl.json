@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Verbinden met Mise",
+        "description": "Maak een API-token in de Mise-app bij **Instellingen → Account → API-tokens** en plak het hier. Laat _Alleen lezen_ uit, anders kan Home Assistant geen taken toevoegen of afvinken.",
+        "data": {
+          "access_token": "API-token"
+        }
+      },
+      "reconfigure": {
+        "title": "Token vervangen",
+        "description": "Maak een API-token in de Mise-app bij **Instellingen → Account → API-tokens** en plak het hier. Laat _Alleen lezen_ uit, anders kan Home Assistant geen taken toevoegen of afvinken.",
+        "data": {
+          "access_token": "API-token"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Mise heeft een nieuw token nodig",
+        "description": "Mise accepteert het opgeslagen token niet meer. Maak een API-token in de Mise-app bij **Instellingen → Account → API-tokens** en plak het hier. Laat _Alleen lezen_ uit, anders kan Home Assistant geen taken toevoegen of afvinken.",
+        "data": {
+          "access_token": "API-token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Mise is niet bereikbaar.",
+      "invalid_auth": "Mise accepteert dit token niet. Maak een nieuw token in de app."
+    },
+    "abort": {
+      "already_configured": "Mise is al ingesteld.",
+      "reconfigure_successful": "Het nieuwe token is opgeslagen.",
+      "reauth_successful": "Het nieuwe token is opgeslagen."
+    }
+  },
+  "entity": {
+    "todo": {
+      "inbox": {
+        "name": "Inbox"
+      },
+      "today": {
+        "name": "Vandaag"
+      }
+    },
+    "sensor": {
+      "today": {
+        "name": "Vandaag",
+        "unit_of_measurement": "taken",
+        "state_attributes": {
+          "tasks": {
+            "name": "Taken"
+          }
+        }
+      },
+      "overdue": {
+        "name": "Te laat",
+        "unit_of_measurement": "taken",
+        "state_attributes": {
+          "tasks": {
+            "name": "Taken"
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "add_task": {
+      "name": "Taak toevoegen",
+      "description": "Voegt een taak toe aan Mise vanuit natuurlijke taal, zoals \"Jan bellen morgen #privé ~15m\".",
+      "fields": {
+        "text": {
+          "name": "Tekst",
+          "description": "De taak in natuurlijke taal. Datums, tags (#), lijsten (/), personen (@), deadlines (!) en schattingen (~) worden herkend."
+        },
+        "list_id": {
+          "name": "Lijst-ID",
+          "description": "ID van de lijst waarin de taak komt. Laat leeg voor de Inbox of een lijst die in de tekst staat."
+        }
+      }
+    },
+    "complete_task": {
+      "name": "Taak afvinken",
+      "description": "Markeert een Mise-taak als klaar.",
+      "fields": {
+        "task_id": {
+          "name": "Taak-ID",
+          "description": "ID van de taak die klaar is."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Mise is niet bereikbaar."
+    },
+    "unauthorized": {
+      "message": "Mise accepteert het token niet meer."
+    },
+    "task_not_found": {
+      "message": "De taak bestaat niet of is niet met je gedeeld."
+    },
+    "invalid_request": {
+      "message": "Mise weigerde het verzoek als ongeldig."
+    },
+    "today_read_only": {
+      "message": "Items in de lijst Vandaag kun je alleen afvinken of heropenen. Bewerk de taak in zijn eigen lijst."
+    },
+    "not_loaded": {
+      "message": "Mise is niet ingesteld of niet geladen."
+    },
+    "forbidden": {
+      "message": "Mise staat dit niet toe. Misschien mag het API-token alleen lezen."
+    }
+  }
+}
