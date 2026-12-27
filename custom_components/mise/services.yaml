@@ -1,0 +1,18 @@
+---
+add_task:
+  fields:
+    text:
+      required: true
+      example: "Call Jan tomorrow #private ~15m"
+      selector:
+        text:
+    list_id:
+      required: false
+      selector:
+        text:
+complete_task:
+  fields:
+    task_id:
+      required: true
+      selector:
+        text:

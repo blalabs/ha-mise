@@ -1,0 +1,16 @@
+{
+  "entity": {
+    "todo": {
+      "inbox": { "default": "mdi:inbox" },
+      "today": { "default": "mdi:calendar-today" }
+    },
+    "sensor": {
+      "today": { "default": "mdi:calendar-today" },
+      "overdue": { "default": "mdi:calendar-alert" }
+    }
+  },
+  "services": {
+    "add_task": { "service": "mdi:plus-box" },
+    "complete_task": { "service": "mdi:checkbox-marked" }
+  }
+}
