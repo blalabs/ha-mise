@@ -61,6 +61,7 @@ async def test_setup_failures(  # noqa: PLR0913, PLR0917  # pylint: disable=too-
 ) -> None:
     """Retry when Mise is unreachable; ask for a new token when it is revoked."""
     aioclient_mock.get(f"{API}/lists", status=status)
+    aioclient_mock.get(f"{API}/me", status=status)
     aioclient_mock.get(f"{API}/tasks", status=status)
     await hass.config_entries.async_setup(config_entry.entry_id)
     await hass.async_block_till_done()

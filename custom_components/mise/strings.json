@@ -9,7 +9,7 @@
         }
       },
       "reconfigure": {
-        "title": "Replace the token",
+        "title": "Reconnect to Mise",
         "description": "Create an API token in the Mise app under **Settings → Account → API Tokens** and paste it here. Leave _Read only_ off, or Home Assistant can't add or complete tasks.",
         "data": {
           "access_token": "API token"
@@ -21,16 +21,29 @@
         "data": {
           "access_token": "API token"
         }
+      },
+      "recovery_code": {
+        "title": "Enter your recovery code",
+        "description": "This account has end-to-end encryption. In the Mise app, go to **Settings → Account → Show Recovery Code** and enter the code here.\n\nHome Assistant stores the key made from this code, also in its backups. Anyone who can read those files and your token can read your tasks.",
+        "data": {
+          "recovery_code": "Recovery code"
+        }
+      },
+      "encryption_off": {
+        "title": "Encryption is off",
+        "description": "Mise says that end-to-end encryption is off for this account. Did you turn it off yourself? Then submit this form, and Home Assistant goes on without encryption. If you didn't, close it and check the Mise app."
       }
     },
     "error": {
       "cannot_connect": "Cannot reach Mise.",
-      "invalid_auth": "Mise does not accept this token. Create a new one in the app."
+      "invalid_auth": "Mise does not accept this token. Create a new one in the app.",
+      "invalid_code": "This is not a recovery code. It has 8 groups of 4 letters and digits.",
+      "wrong_code": "This is not the recovery code of this account."
     },
     "abort": {
       "already_configured": "Mise is already set up.",
-      "reconfigure_successful": "The new token is saved.",
-      "reauth_successful": "The new token is saved."
+      "reconfigure_successful": "The changes are saved.",
+      "reauth_successful": "The changes are saved."
     }
   },
   "entity": {
@@ -70,7 +83,7 @@
       "fields": {
         "text": {
           "name": "Text",
-          "description": "The task in natural language. Dates, tags (#), lists (/), people (@), deadlines (!) and estimates (~) are recognised."
+          "description": "The task in natural language. Dates, tags (#), lists (/), people (@), deadlines (!) and estimates (~) are recognised. With end-to-end encryption the text becomes the title as it is."
         },
         "list_id": {
           "name": "List ID",
@@ -110,6 +123,12 @@
     },
     "forbidden": {
       "message": "Mise does not allow this. The API token may be read-only."
+    },
+    "account_encrypted": {
+      "message": "This Mise account is encrypted. Home Assistant needs your recovery code."
+    },
+    "account_not_encrypted": {
+      "message": "Encryption was turned off for this Mise account. Confirm this in Home Assistant."
     }
   }
 }

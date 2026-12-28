@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+import asyncio
 from http import HTTPStatus
-from typing import Any
+from typing import Any, NamedTuple
 
 from aiohttp import ClientError, ClientSession, ClientTimeout
 
@@ -37,6 +38,33 @@ class MiseValidationError(MiseError):
     """Mise rejected the request body (422)."""
 
 
+class MiseConflictError(MiseError):
+    """Another device changed the same record first."""
+
+
+class MiseKeyError(MiseError):
+    """The account is encrypted, and the key is missing or no longer right."""
+
+
+class MiseNotEncryptedError(MiseError):
+    """There is a key, but the server says the account is not encrypted."""
+
+
+CONFLICTS: dict[str, type[MiseError]] = {
+    "account_encrypted": MiseKeyError,
+    "account_not_encrypted": MiseNotEncryptedError,
+    "conflict": MiseConflictError,
+}
+
+
+class Snapshot(NamedTuple):
+    """What one poll returns."""
+
+    lists: list[dict[str, Any]]
+    tasks: list[dict[str, Any]]
+    today: list[dict[str, Any]]
+
+
 class MiseClient:
     """Talk to the API as one account."""
 
@@ -68,6 +96,9 @@ class MiseClient:
                     raise MiseForbiddenError
                 if response.status == HTTPStatus.NOT_FOUND:
                     raise MiseNotFoundError
+                if response.status == HTTPStatus.CONFLICT:
+                    code = (await response.json()).get("error")
+                    raise CONFLICTS.get(code, MiseValidationError)(code)
                 if response.status == HTTPStatus.UNPROCESSABLE_ENTITY:
                     raise MiseValidationError(await response.text())
                 if response.status >= 400:
@@ -83,6 +114,19 @@ class MiseClient:
         """Return the user these requests act as."""
         result: dict[str, Any] = await self._request("GET", "/me")
         return result
+
+    async def get_encryption_check(self) -> str | None:
+        """Return what a key must match, or `None` when the account is readable."""
+        result: dict[str, Any] = await self._request("GET", "/me/encryption")
+        return result["check"] if result["enabled"] else None
+
+    async def get_snapshot(self) -> Snapshot:
+        """Return the lists, the tasks and the Today view."""
+        return Snapshot(
+            *await asyncio.gather(
+                self.get_lists(), self.get_tasks(), self.get_tasks(view="today")
+            )
+        )
 
     async def get_lists(self) -> list[dict[str, Any]]:
         """Return the lists visible to the user."""

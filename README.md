@@ -21,6 +21,19 @@ You need a Mise account. You create one in the Mise app with only your email add
 Replace the token with **Reconfigure**. When you revoke it in the app, Home Assistant
 asks for a new one.
 
+## End-to-end encryption
+
+When your account is encrypted, Home Assistant also asks for your **recovery code**. You
+find it in the Mise app under **Settings → Account → Show Recovery Code**. Home Assistant
+then opens and seals your tasks itself, and the Mise server still can't read them.
+
+- Home Assistant stores the key made from this code, not the code itself. The key is in
+  its configuration and its backups, so protect those.
+- `mise.add_task` uses your text as the title: dates, tags and lists in it are not
+  recognised.
+- When you turn encryption on or off later, Home Assistant asks for the code or for your
+  confirmation. Your entities stay.
+
 ## Entities
 
 | Entity                | What it shows                                                          |
@@ -35,7 +48,8 @@ New lists appear by themselves, and deleted or archived ones disappear.
 
 ## Actions
 
-- **`mise.add_task`** adds a task from plain language, in English or Dutch.
+- **`mise.add_task`** adds a task from plain language, in English or Dutch. With
+  end-to-end encryption the text becomes the title as it is.
 - **`mise.complete_task`** completes the task with this `task_id`.
 
 Both return the task when you ask for a response.
@@ -79,6 +93,6 @@ The integration asks `mise-api.blalabs.net` for your lists and tasks every 30 se
 with the token you created. Home Assistant shows the tasks of that one account to
 everyone who can use your Home Assistant.
 
-The diagnostics contain only counts: no token, titles or list names.
+The diagnostics contain only counts: no token, key, titles or list names.
 
 Questions or problems? [Open an issue](https://github.com/blalabs/ha-mise/issues).

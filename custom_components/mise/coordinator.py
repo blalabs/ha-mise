@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import asyncio
 import logging
 from dataclasses import dataclass, field
 from datetime import date, timedelta
@@ -14,7 +13,13 @@ from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
 
-from .api import MiseAuthError, MiseClient, MiseError
+from .api import (
+    MiseAuthError,
+    MiseClient,
+    MiseError,
+    MiseKeyError,
+    MiseNotEncryptedError,
+)
 from .const import DOMAIN, EVENT_TASK_COMPLETED, UPDATE_INTERVAL_SECONDS
 
 if TYPE_CHECKING:
@@ -102,14 +107,18 @@ class MiseCoordinator(DataUpdateCoordinator[MiseData]):
 
     async def _async_update_data(self) -> MiseData:
         try:
-            lists, tasks, today = await asyncio.gather(
-                self.client.get_lists(),
-                self.client.get_tasks(),
-                self.client.get_tasks(view="today"),
-            )
+            lists, tasks, today = await self.client.get_snapshot()
         except MiseAuthError as err:
             raise ConfigEntryAuthFailed(
                 translation_domain=DOMAIN, translation_key="unauthorized"
+            ) from err
+        except MiseKeyError as err:
+            raise ConfigEntryAuthFailed(
+                translation_domain=DOMAIN, translation_key="account_encrypted"
+            ) from err
+        except MiseNotEncryptedError as err:
+            raise ConfigEntryAuthFailed(
+                translation_domain=DOMAIN, translation_key="account_not_encrypted"
             ) from err
         except MiseError as err:
             raise UpdateFailed(

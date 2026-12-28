@@ -9,7 +9,7 @@
         }
       },
       "reconfigure": {
-        "title": "Token vervangen",
+        "title": "Opnieuw verbinden met Mise",
         "description": "Maak een API-token in de Mise-app bij **Instellingen → Account → API-tokens** en plak het hier. Laat _Alleen lezen_ uit, anders kan Home Assistant geen taken toevoegen of afvinken.",
         "data": {
           "access_token": "API-token"
@@ -21,16 +21,29 @@
         "data": {
           "access_token": "API-token"
         }
+      },
+      "recovery_code": {
+        "title": "Vul je herstelcode in",
+        "description": "Dit account gebruikt end-to-end-versleuteling. Ga in de Mise-app naar **Instellingen → Account → Toon herstelcode** en vul de code hier in.\n\nHome Assistant bewaart de sleutel die bij deze code hoort, ook in zijn back-ups. Wie die bestanden en je token kan lezen, kan je taken lezen.",
+        "data": {
+          "recovery_code": "Herstelcode"
+        }
+      },
+      "encryption_off": {
+        "title": "Versleuteling staat uit",
+        "description": "Volgens Mise staat end-to-end-versleuteling uit voor dit account. Heb je dat zelf gedaan? Verstuur dan dit formulier; Home Assistant gaat zonder versleuteling verder. Zo niet, sluit het dan en kijk in de Mise-app."
       }
     },
     "error": {
       "cannot_connect": "Mise is niet bereikbaar.",
-      "invalid_auth": "Mise accepteert dit token niet. Maak een nieuw token in de app."
+      "invalid_auth": "Mise accepteert dit token niet. Maak een nieuw token in de app.",
+      "invalid_code": "Dit is geen herstelcode. Die heeft 8 groepen van 4 letters en cijfers.",
+      "wrong_code": "Dit is niet de herstelcode van dit account."
     },
     "abort": {
       "already_configured": "Mise is al ingesteld.",
-      "reconfigure_successful": "Het nieuwe token is opgeslagen.",
-      "reauth_successful": "Het nieuwe token is opgeslagen."
+      "reconfigure_successful": "De wijzigingen zijn opgeslagen.",
+      "reauth_successful": "De wijzigingen zijn opgeslagen."
     }
   },
   "entity": {
@@ -70,7 +83,7 @@
       "fields": {
         "text": {
           "name": "Tekst",
-          "description": "De taak in natuurlijke taal. Datums, tags (#), lijsten (/), personen (@), deadlines (!) en schattingen (~) worden herkend."
+          "description": "De taak in natuurlijke taal. Datums, tags (#), lijsten (/), personen (@), deadlines (!) en schattingen (~) worden herkend. Met end-to-end-versleuteling wordt de tekst ongewijzigd de titel."
         },
         "list_id": {
           "name": "Lijst-ID",
@@ -110,6 +123,12 @@
     },
     "forbidden": {
       "message": "Mise staat dit niet toe. Misschien mag het API-token alleen lezen."
+    },
+    "account_encrypted": {
+      "message": "Dit Mise-account is versleuteld. Home Assistant heeft je herstelcode nodig."
+    },
+    "account_not_encrypted": {
+      "message": "Versleuteling is uitgezet voor dit Mise-account. Bevestig dat in Home Assistant."
     }
   }
 }

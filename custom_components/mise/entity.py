@@ -11,6 +11,8 @@ from .api import (
     MiseAuthError,
     MiseError,
     MiseForbiddenError,
+    MiseKeyError,
+    MiseNotEncryptedError,
     MiseNotFoundError,
     MiseValidationError,
 )
@@ -52,6 +54,14 @@ async def call_api[T](call: Awaitable[T]) -> T:
     except MiseAuthError as err:
         raise HomeAssistantError(
             translation_domain=DOMAIN, translation_key="unauthorized"
+        ) from err
+    except MiseKeyError as err:
+        raise HomeAssistantError(
+            translation_domain=DOMAIN, translation_key="account_encrypted"
+        ) from err
+    except MiseNotEncryptedError as err:
+        raise HomeAssistantError(
+            translation_domain=DOMAIN, translation_key="account_not_encrypted"
         ) from err
     except MiseError as err:
         raise HomeAssistantError(

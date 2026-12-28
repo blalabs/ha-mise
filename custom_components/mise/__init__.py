@@ -10,8 +10,10 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import MiseClient
-from .const import DOMAIN
+from .const import CONF_ACCOUNT_ID, CONF_ENCRYPTION_KEY, DOMAIN
 from .coordinator import MiseConfigEntry, MiseCoordinator
+from .encryption import AccountKey
+from .sealed import SealedClient
 from .services import async_setup_services
 
 if TYPE_CHECKING:
@@ -42,7 +44,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: MiseConfigEntry) -> bool
         raise ConfigEntryAuthFailed(
             translation_domain=DOMAIN, translation_key="unauthorized"
         )
-    client = MiseClient(async_get_clientsession(hass), token)
+    session = async_get_clientsession(hass)
+    client = MiseClient(session, token)
+    if key := entry.data.get(CONF_ENCRYPTION_KEY):
+        client = SealedClient(
+            session, token, entry.data[CONF_ACCOUNT_ID], AccountKey.from_hex(key)
+        )
     coordinator = MiseCoordinator(hass, entry, client)
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator

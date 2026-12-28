@@ -13,7 +13,13 @@ from homeassistant.const import CONF_ACCESS_TOKEN
 from homeassistant.util import dt as dt_util
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.mise.const import ACCOUNT_URL, DOMAIN
+from custom_components.mise.const import (
+    ACCOUNT_URL,
+    CONF_ACCOUNT_ID,
+    CONF_ENCRYPTION_KEY,
+    DOMAIN,
+)
+from custom_components.mise.encryption import AccountKey
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -25,6 +31,14 @@ API = f"{ACCOUNT_URL}/api/v1"
 TOKEN = "mise_test"
 LIST_ID = "11111111-1111-4111-8111-111111111111"
 SHARED_LIST_ID = "22222222-2222-4222-8222-222222222222"
+ACCOUNT_ID = "1"
+CODE = "000G-40R4-0M30-E209-185G-R38E-1W81-24GK"
+KEY = AccountKey.from_code(ACCOUNT_ID, CODE)
+SEALED_DATA = {
+    CONF_ACCESS_TOKEN: TOKEN,
+    CONF_ACCOUNT_ID: ACCOUNT_ID,
+    CONF_ENCRYPTION_KEY: KEY.hex(),
+}
 
 
 @pytest.fixture(autouse=True)
